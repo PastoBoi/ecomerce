@@ -1,7 +1,16 @@
-import Link from 'next/link'
+import Image from "next/image";
 
-export default function Page() {
-  return <h1>Hello Next.js!
-    <Link href={`/pages/page.tsx`}>Go to About Page</Link>
-  </h1>
+export default function Home() {
+  return (
+    <>
+      <h1>Welcome to Our E-commerce Site</h1>
+      <p>Explore our wide range of products and services.</p>
+      <Image
+        src="/images/home-banner.jpg"
+        alt="Home Banner"
+        width={800}
+        height={400}
+      />
+    </>
+  );
 }
