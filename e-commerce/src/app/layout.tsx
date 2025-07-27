@@ -24,15 +24,54 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <header>
-          <nav className="bg-gray-800 text-white p-4">
-            <ul className="flex space-x-4">
-              <li><a href="/">Home</a></li>
-              <li><a href="/products">Products</a></li>
-              <li><a href="/about">About</a></li>
-            </ul>
-          </nav>
+      <body>
+        <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7edf4] px-10 py-3">
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-4 text-[#0d141c]">
+              <div className="size-4">
+                {/* SVG Logo */}
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <h2 className="text-[#0d141c] text-lg font-bold leading-tight tracking-[-0.015em]">
+                Fashion Hub
+              </h2>
+            </div>
+            <nav className="flex items-center gap-9">
+              {['Sweaters/Chalecos/Polerones', 'Tapados/Kimonos/Chaquetas', 'Pantalones', 'Poleras/Blusas'].map((item) => (
+                <a
+                  key={item}
+                  className="text-[#0d141c] text-sm font-medium leading-normal"
+                  href="#"
+                >
+                  {item}
+                </a>
+              ))}
+            </nav>
+          </div>
+          {/* Search and Cart */}
+          <div className="flex flex-1 justify-end gap-8">
+            <label className="flex flex-col min-w-40 !h-10 max-w-64">
+              <div className="flex w-full flex-1 items-stretch rounded-lg h-full">
+                <div className="text-[#49739c] flex items-center justify-center pl-4 bg-[#e7edf4] rounded-l-lg">
+                  {/* Search Icon */}
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                  </svg>
+                </div>
+                <input
+                  placeholder="Search"
+                  className="form-input flex w-full px-4 pl-2 bg-[#e7edf4] text-[#0d141c] placeholder-[#49739c] rounded-l-none rounded-lg focus:outline-0 h-full"
+                />
+              </div>
+            </label>
+            <button className="flex items-center justify-center h-10 px-2.5 bg-[#e7edf4] text-[#0d141c] font-bold text-sm rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                </svg>
+            </button>
+          </div>
         </header>
         {children}
       </body>
